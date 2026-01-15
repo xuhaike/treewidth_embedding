@@ -1,0 +1,12 @@
+{
+  "n_nodes": 100,
+  "dim": 1000,
+  "temperature": 1.0,
+  "init_scale": 0.1,
+  "train_accuracy": 0.883289124668435,
+  "train_f1": 0.5466143277723258,
+  "train_threshold": 28.975990295410156,
+  "val_accuracy": 0.8994949494949495,
+  "val_f1": 0.5738758029978588,
+  "val_threshold": 30.392330169677734
+}
