@@ -2,6 +2,8 @@
 
 Learn dual embeddings `A(u)` and `B(v)` for tree nodes such that the inner product `<A(u), B(v)> > 0` if and only if `u` is a descendant of `v`.
 
+This repo also includes a separator-based recursive embedding baseline for DAGs/graphs using Metis/KaHIP partitioning and vertex-separator refinement.
+
 ## Overview
 
 This project trains node embeddings on tree structures using contrastive learning. For each node, we learn two embeddings:
@@ -76,6 +78,22 @@ Or use the provided script:
 ./run.sh
 ```
 
+### 3. Separator-Based Recursive Embedding (Baseline)
+
+The file `prashant_handcrafted.py` implements a recursive separator embedding:
+- Partition the graph into two parts using a fast edge-cut solver (PyMetis or KaHIP).
+- Convert the edge cut into a minimum vertex separator.
+- Recursively embed each side and concatenate separator features.
+- Repeat partitioning multiple times and keep the smallest vertex separator.
+
+KaHIP is optional. If installed, the KaHIP oracle runs 5 trials of `kaffpa` and keeps the smallest refined vertex separator.
+
+Run:
+
+```bash
+uv run python prashant_handcrafted.py
+```
+
 ### Command Line Arguments
 
 | Argument | Default | Description |
@@ -91,6 +109,12 @@ Or use the provided script:
 | `--scheduler-patience` | 10 | Epochs to wait before reducing LR |
 | `--scheduler-factor` | 0.5 | Factor to reduce LR by |
 | `--min-lr` | 1e-6 | Minimum learning rate |
+
+## Separator Embedding Details
+
+- **Oracle 1**: `separator_metis_vc` uses PyMetis `part_graph` edge cuts, then refines to a vertex separator.
+- **Oracle 2**: `separator_kahip_vc` runs KaHIP `kaffpa`, refines to a vertex separator, and repeats 5 times to keep the smallest separator (ties broken by smaller edge cut).
+- **Disconnected graphs**: split into balanced components without a separator.
 
 ## Method
 
@@ -157,6 +181,14 @@ Epoch   11/200 | Train Loss: 2.1543 | Val Acc: 0.9150 | Val F1: 0.9012 | Thresh:
 Final evaluation (with optimal threshold):
   Train - Acc: 0.9823, F1: 0.9801, Prec: 0.9756, Rec: 0.9847, Thresh: 0.142
   Val   - Acc: 0.9650, F1: 0.9589, Prec: 0.9512, Rec: 0.9668, Thresh: 0.089
+```
+
+## Separator Baseline Results (KaHIP+VC)
+
+```
+WordNet:  82,115 nodes, 75,850 edges | dim=152 | time=393.71s | Binary Acc=100.0% | Recall@k=100.0%
+Cora:     2,708 nodes, 5,429 edges  | dim=192 | time=16.19s  | Binary Acc=100.0% | Recall@k=100.0%
+GO:       24,548 nodes, 41,725 edges | dim=492 | time=149.07s | Binary Acc=100.0% | Recall@k=100.0%
 ```
 
 ## License

@@ -250,7 +250,7 @@ def save_data(
 
 def main():
     # Configuration
-    N_NODES = 100
+    N_NODES = 1000
     NUM_PAIRS = 10000  # Total number of pairs to generate
     TRAIN_RATIO = 0.8
     SEED = 42

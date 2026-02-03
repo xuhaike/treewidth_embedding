@@ -1,0 +1,15 @@
+[project]
+name = "treewidth-embedding"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "kahip>=3.22",
+    "networkx>=3.6.1",
+    "nltk>=3.9.2",
+    "numpy>=2.4.2",
+    "pymetis>=2025.2.2",
+    "requests>=2.32.5",
+    "torch>=2.10.0",
+]
